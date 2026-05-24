@@ -1,0 +1,63 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'cognito-mfa-handler
+
+  Sample SAM Template for cognito-mfa-handler
+
+  '
+Globals:
+  Function:
+    Timeout: 3
+    Tracing: Active
+    LoggingConfig:
+      LogFormat: JSON
+Resources:
+  DefineAuthChallengeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: define-auth-challenge/handler.handler
+      Runtime: nodejs22.x
+      CodeUri: s3://aws-sam-cli-managed-default-samclisourcebucket-kddnhenkou9n/8a2c6fe10f0fb38f52525609fd658cce
+      Policies:
+      - AmazonCognitoPowerUser
+    Metadata:
+      SamResourceId: DefineAuthChallengeFunction
+  CreateAuthChallengeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: create-auth-challenge/handler.handler
+      Runtime: nodejs22.x
+      CodeUri: s3://aws-sam-cli-managed-default-samclisourcebucket-kddnhenkou9n/8a2c6fe10f0fb38f52525609fd658cce
+      Policies:
+      - AmazonCognitoPowerUser
+    Metadata:
+      SamResourceId: CreateAuthChallengeFunction
+  VerifyAuthChallengeResponseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: verify-auth-challenge/handler.handler
+      Runtime: nodejs22.x
+      CodeUri: s3://aws-sam-cli-managed-default-samclisourcebucket-kddnhenkou9n/8a2c6fe10f0fb38f52525609fd658cce
+      Policies:
+      - AmazonCognitoPowerUser
+    Metadata:
+      SamResourceId: VerifyAuthChallengeResponseFunction
+Outputs:
+  DefineAuthChallengeArn:
+    Description: Lambda ARN for DefineAuthChallenge
+    Value:
+      Fn::GetAtt:
+      - DefineAuthChallengeFunction
+      - Arn
+  CreateAuthChallengeArn:
+    Description: Lambda ARN for CreateAuthChallenge
+    Value:
+      Fn::GetAtt:
+      - CreateAuthChallengeFunction
+      - Arn
+  VerifyAuthChallengeArn:
+    Description: Lambda ARN for VerifyAuthChallenge
+    Value:
+      Fn::GetAtt:
+      - VerifyAuthChallengeResponseFunction
+      - Arn

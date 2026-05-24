@@ -1,0 +1,114 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'cognito-mfa-handler
+
+  Sample SAM Template for cognito-mfa-handler
+
+  '
+Globals:
+  Function:
+    Timeout: 3
+    Tracing: Active
+    LoggingConfig:
+      LogFormat: JSON
+Resources:
+  DefineAuthChallengeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handler.handler
+      Runtime: nodejs22.x
+      CodeUri: s3://cognito-mfa-handler-bucket/d3121eb8652fb13b799c4182ce186fab
+      Policies:
+      - AmazonCognitoPowerUser
+      - Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action:
+          - cognito-idp:ListDevices
+          - cognito-idp:AdminListDevices
+          Resource: '*'
+      Environment:
+        Variables:
+          NODE_OPTIONS: ' --enable-source-maps'
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        EntryPoints:
+        - handler.ts
+        Minify: true
+        Sourcemap: true
+        Target: es2020
+      SamResourceId: DefineAuthChallengeFunction
+  CreateAuthChallengeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handler.handler
+      Runtime: nodejs22.x
+      CodeUri: s3://cognito-mfa-handler-bucket/76dbbeb568a4d392f1aa1e901a2deb30
+      Policies:
+      - AmazonCognitoPowerUser
+      - Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action:
+          - cognito-idp:ListDevices
+          - cognito-idp:AdminListDevices
+          Resource: '*'
+      Environment:
+        Variables:
+          NODE_OPTIONS: ' --enable-source-maps'
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        EntryPoints:
+        - handler.ts
+        Minify: true
+        Sourcemap: true
+        Target: es2020
+      SamResourceId: CreateAuthChallengeFunction
+  VerifyAuthChallengeResponseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handler.handler
+      Runtime: nodejs22.x
+      CodeUri: s3://cognito-mfa-handler-bucket/b8e7ed3cd449a3de18df49f73262cb0b
+      Policies:
+      - AmazonCognitoPowerUser
+      - Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action:
+          - cognito-idp:ListDevices
+          - cognito-idp:AdminListDevices
+          Resource: '*'
+      Environment:
+        Variables:
+          NODE_OPTIONS: ' --enable-source-maps'
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        EntryPoints:
+        - handler.ts
+        Minify: true
+        Sourcemap: true
+        Target: es2020
+      SamResourceId: VerifyAuthChallengeResponseFunction
+Outputs:
+  DefineAuthChallengeArn:
+    Description: Lambda ARN for DefineAuthChallenge
+    Value:
+      Fn::GetAtt:
+      - DefineAuthChallengeFunction
+      - Arn
+  CreateAuthChallengeArn:
+    Description: Lambda ARN for CreateAuthChallenge
+    Value:
+      Fn::GetAtt:
+      - CreateAuthChallengeFunction
+      - Arn
+  VerifyAuthChallengeArn:
+    Description: Lambda ARN for VerifyAuthChallenge
+    Value:
+      Fn::GetAtt:
+      - VerifyAuthChallengeResponseFunction
+      - Arn

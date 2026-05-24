@@ -1,0 +1,33 @@
+{
+  "version": "1",
+  "region": "us-east-1",
+  "userPoolId": "us-east-1_XXXXXXXXX",
+  "userName": "testuser@example.com",
+  "callerContext": {
+    "awsSdkVersion": "aws-sdk-js-2.0.0",
+    "clientId": "1234567890abcdef"
+  },
+  "triggerSource": "DefineAuthChallenge_Authentication",
+  "request": {
+    "userAttributes": {
+      "sub": "12345678-1234-1234-1234-123456789012",
+      "email_verified": "true",
+      "email": "testuser@example.com"
+    },
+    "challengeName": "CUSTOM_CHALLENGE",
+    "session": [
+      {
+        "challengeName": "CUSTOM_CHALLENGE",
+        "challengeResult": true
+      }
+    ],
+    "clientMetadata": {
+      "deviceId": "device-12345-abcdef"
+    }
+  },
+  "response": {
+    "challengeName": null,
+    "issueTokens": null,
+    "failAuthentication": null
+  }
+}
